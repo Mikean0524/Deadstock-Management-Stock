@@ -147,8 +147,6 @@ export function InventoryTable({ items, onDelete, onEdit, onVerify, isDeleting }
             ) : (
               paginatedItems.map((item) => {
                 const isUnderReview = item.status === 'SUBMITTED_FOR_VERIFICATION'
-                const isDeadstock = item.status === 'DEADSTOCK_FLAGGED'
-
                 return (
                   <tr key={item.id} className="hover:bg-[#282C26]/60 transition-colors" data-status={item.status}>
                     <td className="px-4 py-3">
@@ -180,14 +178,14 @@ export function InventoryTable({ items, onDelete, onEdit, onVerify, isDeleting }
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        {isDeadstock && onVerify && (
+                        {onVerify && (
                           <Button
                             type="button"
                             variant="accent"
                             size="sm"
                             onClick={() => onVerify(item)}
                           >
-                            Verify
+                            Photo / Verify
                           </Button>
                         )}
                         {onEdit && (

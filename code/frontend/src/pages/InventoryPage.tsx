@@ -217,19 +217,19 @@ export function InventoryPage() {
           <form onSubmit={handleProofSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#D9D9D0] mb-1">
-                Select Proof Document (Invoice, Warehouse Manifest, or Spec Sheet)
+                Add Item Photo or Proof (Product Photo, Invoice, Manifest, or Spec Sheet)
               </label>
               <div className="border border-dashed border-[#383E36] bg-[#171916] p-4 text-center rounded-sm">
                 <input
                   type="file"
                   id="proof-upload"
-                  aria-label="Proof document file upload"
+                  aria-label="Select item photo or verification proof"
                   accept="image/jpeg,image/png,application/pdf"
                   onChange={(e) => setProofFile(e.target.files?.[0] ?? null)}
                   className="block w-full text-xs font-mono text-[#8E9187] file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-xs file:font-semibold file:bg-[#A4AE78] file:text-[#171916] hover:file:bg-[#BCC78E] cursor-pointer"
                 />
                 <p className="text-[11px] font-mono text-[#8E9187] mt-2">
-                  Permitted: JPEG, PNG, PDF (Max file size: 5 MB). Uploads are stored securely in the private proof repository.
+                  Choose a photo or proof file: JPEG, PNG, or PDF (max 5 MB). It will be attached to this stock item for verification.
                 </p>
               </div>
             </div>
